@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Product Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #f4f6f9, #e8ecf3);
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        input {
+            width: 100%;
+            max-width: 100px;
+            padding: 6px;
+            text-align: center;
+        }
+
+        .profit-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 25px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: darkgreen;
+        }
+
+        .result {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            text-align: center;
+            color: #d9534f;
+        }
+
+        /* 📱 Mobile Adjustments */
+        @media (max-width: 600px) {
+
+            h2 {
+                font-size: 18px;
+            }
+
+            th, td {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            input {
+                max-width: 70px;
+            }
+
+            button {
+                width: 100%;
+                font-size: 15px;
+            }
+
+            .result {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Product Calculator (Overall Profit %)</h2>
+
+    <div class="table-wrapper">
+        <table id="productTable">
+            <tr>
+                <th>Product Name</th>
+                <th>Price Per Gram (₹)</th>
+                <th>Quantity (Grams)</th>
+                <th>Total Cost (₹)</th>
+            </tr>
+
+            <tr>
+                <td>Product A</td>
+                <td class="price">5</td>
+                <td><input type="number" min="0" value="0" class="qty"></td>
+                <td class="cost">0</td>
+            </tr>
+
+            <tr>
+                <td>Product B</td>
+                <td class="price">8</td>
+                <td><input type="number" min="0" value="0" class="qty"></td>
+                <td class="cost">0</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="profit-section">
+        <label><strong>Overall Profit %:</strong></label>
+        <input type="number" id="profit" value="20" min="0">
+    </div>
+
+    <div style="text-align:center;">
+        <button onclick="calculate()">Calculate</button>
+    </div>
+
+    <div class="result" id="finalResult"></div>
+
+</div>
+
+<script>
+function calculate() {
+    let rows = document.querySelectorAll("#productTable tr");
+    let grandTotal = 0;
+
+    for (let i = 1; i < rows.length; i++) {
+        let price = parseFloat(rows[i].querySelector(".price").innerText);
+        let qty = parseFloat(rows[i].querySelector(".qty").value);
+
+        let total = price * qty;
+        rows[i].querySelector(".cost").innerText = total.toFixed(2);
+
+        grandTotal += total;
+    }
+
+    let profitPercent = parseFloat(document.getElementById("profit").value);
+    let finalAmount = grandTotal + (grandTotal * profitPercent / 100);
+
+    document.getElementById("finalResult").innerHTML =
+        "Total Cost: ₹ " + grandTotal.toFixed(2) + "<br>" +
+        "Final Selling Price (After " + profitPercent + "% Profit): ₹ " + finalAmount.toFixed(2);
+}
+</script>
+
+</body>
+</html>
